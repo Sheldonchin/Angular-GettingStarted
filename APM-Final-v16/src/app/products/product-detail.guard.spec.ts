@@ -1,16 +1,30 @@
 import { TestBed } from '@angular/core/testing';
+import { ActivatedRouteSnapshot, Router } from '@angular/router';
+import { productDetailGuard } from './product-detail.guard';
 
-import { ProductDetailGuard } from './product-detail.guard';
-
-describe('ProductDetailGuard', () => {
-  let guard: ProductDetailGuard;
+describe('productDetailGuard', () => {
+  let router: Router;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    guard = TestBed.inject(ProductDetailGuard);
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: Router, useValue: { navigate: jasmine.createSpy('navigate') } }
+      ]
+    });
+    router = TestBed.inject(Router);
   });
 
-  it('should be created', () => {
-    expect(guard).toBeTruthy();
+  it('should allow access for valid id', () => {
+    const route = { paramMap: { get: () => '1' } } as unknown as ActivatedRouteSnapshot;
+    const result = TestBed.runInInjectionContext(() => productDetailGuard(route, {} as any));
+    expect(result).toBeTrue();
+  });
+
+  it('should deny access for invalid id', () => {
+    spyOn(window, 'alert');
+    const route = { paramMap: { get: () => '0' } } as unknown as ActivatedRouteSnapshot;
+    const result = TestBed.runInInjectionContext(() => productDetailGuard(route, {} as any));
+    expect(result).toBeFalse();
+    expect(router.navigate).toHaveBeenCalledWith(['/products']);
   });
 });

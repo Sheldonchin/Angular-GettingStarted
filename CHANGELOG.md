@@ -20,6 +20,8 @@
 - October 18, 2016 - The course was updated for Angular 2 Final. For details on the list of course changes, see: https://blogs.msmvps.com/deborahk/angular-2-getting-started-course-update/
 
 # Changes made to the project files since its release:
+- May 2026 - All three folders (APM-Start, APM-Final, APM-Final-v16) upgraded to Angular v18. Key changes include: updated all @angular packages to ^18.0.0, TypeScript ~5.4.0, zone.js ~0.14.0, RxJS ~7.8.0, Bootstrap ^5.3.0. Replaced deprecated HttpClientModule with provideHttpClient(), converted class-based route guards to functional guards, migrated polyfills from file to angular.json array, escaped `@` characters in templates for Angular 17+ control flow syntax, and updated browserTarget to buildTarget in angular.json.
+
 - May 24, 2023 - Added a folder for Angular v16. NOTE: The code in this folder does *NOT* match the code as shown in the course. The code in this folder includes: standalone components, standalone bootstrapping, computed signals.
 
 - July 6, 2022 - The code was replaced with new start and final folders for Angular v14 and RxJS v7.5.
